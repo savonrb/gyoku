@@ -33,7 +33,7 @@ module Gyoku
               xml.tag!(key, attrs) { xml << Hash.build_xml(item, options) }
             end
           when ::Array
-            xml.tag!(key, attrs) { xml << Array.build_xml(item, NESTED_ELEMENT_NAME) }
+            xml.tag!(key, attrs) { xml << Array.build_xml(item, NESTED_ELEMENT_NAME, true, {}, options) }
           when NilClass
             xml.tag!(key, "xsi:nil" => "true")
           else

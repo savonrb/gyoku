@@ -76,6 +76,13 @@ describe Gyoku::Array do
       expect(to_xml(array, "value")).to eq(result)
     end
 
+    it "applies the options to nested Arrays" do
+      array = [[{first_name: "adam"}]]
+      result = "<value><element><first_name>adam</first_name></element></value>"
+
+      expect(to_xml(array, "value", true, {}, key_converter: :none)).to eq(result)
+    end
+
     context "when :pretty_print option is set to true" do
       context "when :unwrap option is set to true" do
         it "returns prettified xml" do
